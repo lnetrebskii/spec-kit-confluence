@@ -211,14 +211,14 @@ Parameters:
 {
   "last_sync": "2026-03-11T15:00:00Z",
   "direction": "push",
-  "space": "MEXC",
+  "space": "ENG",
   "spec": "001-limit-booster",
   "pages": [
     {
       "source": "spec.md",
-      "confluence_id": "89736190",
+      "confluence_id": "12345678",
       "title": "Limit Booster - Specification",
-      "url": "https://conf.2pp.dev/pages/viewpage.action?pageId=89736190",
+      "url": "https://confluence.your-company.com/pages/viewpage.action?pageId=12345678",
       "version": 43,
       "checksum": "sha256:def456...",
       "last_pushed": "2026-03-11T15:00:00Z"
@@ -237,21 +237,21 @@ For any newly created pages, write back the `confluence_id` into the config file
   Confluence Push Complete
 =====================================================
 
-  Space: MEXC
+  Space: ENG
   Spec:  001-limit-booster
 
   Pages pushed: 3
 
     UPDATED  spec.md → "Limit Booster - Specification"
-             https://conf.2pp.dev/pages/viewpage.action?pageId=89736190
+             https://confluence.your-company.com/pages/viewpage.action?pageId=12345678
              (v42 → v43)
 
     UPDATED  tasks.md → "Limit Booster - Tasks"
-             https://conf.2pp.dev/pages/viewpage.action?pageId=89736205
+             https://confluence.your-company.com/pages/viewpage.action?pageId=12345679
              (v31 → v32)
 
     CREATED  data-model.md → "Limit Booster - Data Model"
-             https://conf.2pp.dev/pages/viewpage.action?pageId=89736301
+             https://confluence.your-company.com/pages/viewpage.action?pageId=12345680
              (new page)
 
   Skipped: 1 (unchanged)

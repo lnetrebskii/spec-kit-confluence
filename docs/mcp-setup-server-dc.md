@@ -14,14 +14,14 @@ For Server/Data Center deployments, use the community MCP server: [sooperset/mcp
 
 ## Step 1: Create Personal Access Token in Jira
 
-1. Open `https://jira.2pp.dev`
+1. Open `https://jira.your-company.com`
 2. Click avatar → **Profile** → **Personal Access Tokens**
 3. **Create token** → name: `mcp-atlassian` → set expiration
 4. Copy the token (shown only once!)
 
 ## Step 2: Create Personal Access Token in Confluence
 
-1. Open `https://conf.2pp.dev`
+1. Open `https://confluence.your-company.com`
 2. Avatar → **Profile** → **Personal Access Tokens**
 3. **Create token** → name: `mcp-atlassian` → copy
 
@@ -36,9 +36,9 @@ In the project where you use spec-kit + Confluence:
       "command": "uvx",
       "args": ["mcp-atlassian"],
       "env": {
-        "JIRA_URL": "https://jira.2pp.dev",
+        "JIRA_URL": "https://jira.your-company.com",
         "JIRA_PERSONAL_TOKEN": "<YOUR_JIRA_TOKEN>",
-        "CONFLUENCE_URL": "https://conf.2pp.dev",
+        "CONFLUENCE_URL": "https://confluence.your-company.com",
         "CONFLUENCE_PERSONAL_TOKEN": "<YOUR_CONFLUENCE_TOKEN>",
         "JIRA_SSL_VERIFY": "true",
         "CONFLUENCE_SSL_VERIFY": "true"
@@ -86,13 +86,13 @@ atlassian
 Ask Claude to read a Confluence page:
 
 ```
-Read the Confluence page with id 89736190
+Read the Confluence page with id 12345678
 ```
 
 Or search Jira:
 
 ```
-Find all MEXC issues with status Open
+Find all ENG issues with status Open
 ```
 
 ## File Layout

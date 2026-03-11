@@ -6,13 +6,13 @@
 
 ```bash
 cd your-speckit-project/
-specify extension add confluence --from https://github.com/novacard/spec-kit-confluence/archive/refs/tags/v1.0.0.zip
+specify extension add confluence --from https://github.com/your-org/spec-kit-confluence/archive/refs/tags/v1.0.0.zip
 ```
 
 ### From Local Directory (Development)
 
 ```bash
-git clone https://github.com/novacard/spec-kit-confluence.git
+git clone https://github.com/your-org/spec-kit-confluence.git
 cd your-speckit-project/
 specify extension add confluence --dev ../spec-kit-confluence
 ```
@@ -37,7 +37,7 @@ Edit `confluence-config.yml`:
 mcp_server: "atlassian"
 
 space:
-  key: "MEXC"
+  key: "ENG"
   root_page: "Limit Booster"
 
 pages:
@@ -65,7 +65,7 @@ Example for Atlassian MCP server:
       "command": "npx",
       "args": ["-y", "@anthropic/atlassian-mcp-server"],
       "env": {
-        "CONFLUENCE_URL": "https://conf.2pp.dev",
+        "CONFLUENCE_URL": "https://confluence.your-company.com",
         "CONFLUENCE_TOKEN": "${CONFLUENCE_TOKEN}"
       }
     }

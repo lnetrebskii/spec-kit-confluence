@@ -5,10 +5,10 @@ extension:
   name: "Confluence Integration"
   version: "1.0.0"
   description: "Pull specs from Confluence, push spec-kit artifacts back, freeze pages for managed editing"
-  author: "Leonid"
-  repository: "https://github.com/novacard/spec-kit-confluence"
+  author: ""
+  repository: "https://github.com/your-org/spec-kit-confluence"
   license: "MIT"
-  homepage: "https://github.com/novacard/spec-kit-confluence"
+  homepage: "https://github.com/your-org/spec-kit-confluence"
 
 requires:
   speckit_version: ">=0.2.0"

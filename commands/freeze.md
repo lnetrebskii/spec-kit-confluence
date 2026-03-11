@@ -64,10 +64,10 @@ If `--status` is specified, for each page fetch current state and display:
 Freeze Status (001-limit-booster)
 
   Page                                    Confluence ID   Frozen   Label
-  "Limit Booster - Specification"         89736190        YES      managed-by-speckit
-  "Limit Booster - Technical Plan"        89736195        YES      managed-by-speckit
-  "Limit Booster - Tasks"                 89736205        NO       (missing)
-  "Limit Booster - Data Model"            89736301        NO       (missing)
+  "Limit Booster - Specification"         12345678        YES      managed-by-speckit
+  "Limit Booster - Technical Plan"        12345679        YES      managed-by-speckit
+  "Limit Booster - Tasks"                 12345680        NO       (missing)
+  "Limit Booster - Data Model"            12345681        NO       (missing)
 
 Frozen: 2/4
 ```
@@ -174,10 +174,10 @@ freeze:
 
   Frozen pages: 4
 
-    FROZEN  "Limit Booster - Specification"     (89736190)
-    FROZEN  "Limit Booster - Technical Plan"     (89736195)
-    FROZEN  "Limit Booster - Tasks"              (89736205)
-    FROZEN  "Limit Booster - Data Model"         (89736301)
+    FROZEN  "Limit Booster - Specification"     (12345678)
+    FROZEN  "Limit Booster - Technical Plan"     (12345679)
+    FROZEN  "Limit Booster - Tasks"              (12345680)
+    FROZEN  "Limit Booster - Data Model"         (12345681)
 
   Restrictions:
     Edit allowed for:

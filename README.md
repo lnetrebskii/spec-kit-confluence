@@ -15,10 +15,10 @@ Bidirectional sync between spec-kit specifications and Confluence wiki pages. Us
 
 ```bash
 # From GitHub release
-specify extension add confluence --from https://github.com/novacard/spec-kit-confluence/archive/refs/tags/v1.0.0.zip
+specify extension add confluence --from https://github.com/your-org/spec-kit-confluence/archive/refs/tags/v1.0.0.zip
 
 # From local clone (development)
-git clone https://github.com/novacard/spec-kit-confluence.git
+git clone https://github.com/your-org/spec-kit-confluence.git
 specify extension add confluence --dev ./spec-kit-confluence
 ```
 
@@ -74,7 +74,7 @@ Key settings:
 mcp_server: "atlassian"       # MCP server providing Confluence tools
 
 space:
-  key: "MEXC"                  # Confluence space key
+  key: "ENG"                   # Confluence space key
   root_page: "Limit Booster"  # Parent page for all spec pages
 
 pages:

@@ -178,9 +178,9 @@ Write converted markdown to the appropriate locations in the spec directory.
 
 ```markdown
 ---
-confluence_id: "89736190"
+confluence_id: "12345678"
 confluence_title: "Бизнес-требования LB"
-confluence_space: "MEXC"
+confluence_space: "ENG"
 confluence_version: 42
 pulled_at: "2026-03-11T14:00:00Z"
 source: "confluence"
@@ -202,14 +202,14 @@ Save a mapping file at `specs/<spec-name>/confluence-mapping.json`:
 ```json
 {
   "pulled_at": "2026-03-11T14:00:00Z",
-  "space": "MEXC",
+  "space": "ENG",
   "spec": "001-limit-booster",
   "pages": [
     {
       "source": "spec.md",
-      "confluence_id": "89736190",
+      "confluence_id": "12345678",
       "title": "Бизнес-требования LB",
-      "url": "https://conf.2pp.dev/pages/viewpage.action?pageId=89736190",
+      "url": "https://confluence.your-company.com/pages/viewpage.action?pageId=12345678",
       "version": 42,
       "checksum": "sha256:abc123...",
       "last_pulled": "2026-03-11T14:00:00Z"
@@ -225,7 +225,7 @@ Save a mapping file at `specs/<spec-name>/confluence-mapping.json`:
   Confluence Pull Complete
 =====================================================
 
-  Space: MEXC
+  Space: ENG
   Spec:  001-limit-booster
 
   Pages pulled: 5

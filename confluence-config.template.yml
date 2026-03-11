@@ -8,7 +8,7 @@ mcp_server: "atlassian"
 
 # Confluence Space Configuration
 space:
-  key: ""              # Confluence space key (e.g., "MEXC", "ENG", "PRODUCT")
+  key: ""              # Confluence space key (e.g., "ENG", "PRODUCT", "DOCS")
   root_page: ""        # Parent page title under which all spec pages will be created
                        # Leave empty to create pages at space root level
 
