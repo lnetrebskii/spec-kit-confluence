@@ -48,6 +48,69 @@ extra_pages: []
   #   title: "Feature Flags"
   #   confluence_id: ""
 
+# Push Mode
+# Controls how spec-kit content is transformed before publishing to Confluence
+#
+# "speckit" (default):
+#   Pushes spec-kit markdown as-is (converted to Confluence format).
+#   Pages in Confluence will have spec-kit structure: User Stories, FR-001, Given/When/Then, etc.
+#   Best for: new projects, teams that adopt spec-kit fully.
+#
+# "legacy":
+#   Applies per-page transform templates to adapt spec-kit content back to the
+#   original Confluence page structure. The template defines which sections from
+#   spec-kit map to which sections in the existing page, preserving familiar layout.
+#   Best for: existing projects where stakeholders expect the current page format.
+#
+# Both modes are idempotent and checksum-based (only changed content is pushed).
+# You can switch modes at any time — it only affects how content is rendered in Confluence.
+push_mode: "speckit"  # "speckit" or "legacy"
+
+# Legacy Mode Templates (only used when push_mode: "legacy")
+# Each page can have a transform template that controls how spec-kit content
+# maps to the existing Confluence page structure.
+#
+# Template files are markdown with {{placeholders}} for spec-kit content.
+# Place them in .specify/extensions/confluence/templates/
+#
+# Available placeholders (extracted automatically from spec-kit artifacts):
+#   {{title}}                  - Feature name from spec.md H1
+#   {{user_stories}}           - All user stories section from spec.md
+#   {{user_story_N}}           - Specific user story by number (1-based)
+#   {{functional_requirements}} - FR section from spec.md
+#   {{success_criteria}}       - Success criteria from spec.md
+#   {{edge_cases}}             - Edge cases from spec.md
+#   {{key_entities}}           - Key entities from spec.md
+#   {{technical_context}}      - Technical context from plan.md
+#   {{project_structure}}      - Project structure from plan.md
+#   {{tasks_phase_N}}          - Specific phase from tasks.md (1-based)
+#   {{tasks_all}}              - Full tasks.md content
+#   {{data_model}}             - Full data-model.md content
+#   {{research}}               - Full research.md content
+#   {{raw:filename.md}}        - Raw content of any file in the spec directory
+#   {{section:filename.md#Heading}} - Specific section from a file by heading
+#
+# Example template (templates/business-requirements.md):
+#   # {{title}}
+#   ## 1. General Concept
+#   {{section:spec.md#User Story 1}}
+#   ## 2. Process Details
+#   {{section:spec.md#User Story 2}}
+#   {{section:spec.md#User Story 3}}
+#   ## 3. Requirements
+#   {{functional_requirements}}
+#
+legacy_templates:
+  # Map each page to its template file (relative to .specify/extensions/confluence/templates/)
+  # If no template is specified for a page, it falls back to "speckit" mode for that page.
+  spec: ""          # e.g., "business-requirements.md"
+  plan: ""          # e.g., "technical-plan.md"
+  tasks: ""         # e.g., "tasks-by-team.md"
+  data-model: ""    # e.g., "database-schema.md"
+  research: ""      # e.g., "vendor-integration.md"
+  # Extra pages use their source filename as key:
+  # "contracts/service-api.md": "api-contracts.md"
+
 # Conversion Settings
 conversion:
   language: "ru"              # Primary language for auto-generated headings

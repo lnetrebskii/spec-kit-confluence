@@ -29,6 +29,7 @@ Accepts optional arguments:
 - `--all` — push all enabled artifacts
 - `--dry-run` — show what would be published without actually pushing
 - `--force` — push even if local checksum matches last push (skip "no changes" detection)
+- `--mode speckit|legacy` — override `push_mode` from config for this run
 
 If no arguments, pushes all enabled artifacts that have changed since last push.
 
@@ -78,9 +79,89 @@ Files to push:
 Proceed? (y/n)
 ```
 
-### 4. Convert Markdown to Confluence Storage Format
+### 4. Determine Push Mode
 
-For each file to push, convert markdown to Confluence XHTML storage format.
+Read `push_mode` from config (or `--mode` CLI override). Two modes are supported:
+
+#### Mode: `speckit` (default)
+
+Content from spec-kit files is converted directly to Confluence format.
+The page in Confluence will mirror the spec-kit structure exactly (User Stories, FR-001, Given/When/Then, etc.).
+
+No extra transformation is applied — proceed directly to Step 5 (Markdown → Confluence conversion).
+
+#### Mode: `legacy`
+
+Content from spec-kit files is first transformed through a **template** before conversion to Confluence format.
+This preserves the existing Confluence page layout that stakeholders are used to.
+
+**Template resolution for each file:**
+
+1. Check `legacy_templates.<artifact>` in config (e.g., `legacy_templates.spec: "business-requirements.md"`)
+2. If set, load the template from `.specify/extensions/confluence/templates/<template_name>`
+3. If not set, fall back to `speckit` mode for that specific page
+
+**Template processing:**
+
+1. Parse all spec-kit artifacts in the spec directory to build a placeholder context:
+   - Read `spec.md` → extract `{{title}}`, `{{user_stories}}`, `{{user_story_1}}` ... `{{user_story_N}}`, `{{functional_requirements}}`, `{{success_criteria}}`, `{{edge_cases}}`, `{{key_entities}}`
+   - Read `plan.md` → extract `{{technical_context}}`, `{{project_structure}}`
+   - Read `tasks.md` → extract `{{tasks_all}}`, `{{tasks_phase_1}}` ... `{{tasks_phase_N}}`
+   - Read `data-model.md` → extract `{{data_model}}`
+   - Read `research.md` → extract `{{research}}`
+   - For `{{raw:filename.md}}` → read the file as-is from spec directory
+   - For `{{section:filename.md#Heading}}` → extract the section under that heading (up to next same-level heading)
+
+2. Replace all `{{placeholders}}` in the template with extracted content.
+
+3. If a placeholder has no matching content, replace with empty string (do not leave `{{...}}` in output).
+
+4. The result is a markdown document in the legacy page structure — proceed to Step 5 for Confluence conversion.
+
+**Example template** (`.specify/extensions/confluence/templates/business-requirements.md`):
+
+```markdown
+# {{title}}
+
+## 1. General Concept
+{{user_story_1}}
+
+## 2. Process Details
+### 2.1. Mode Switching
+{{section:spec.md#User Story 2}}
+
+### 2.2. Accumulation
+{{section:spec.md#User Story 3}}
+
+## 3. Redemption Mechanics
+{{section:spec.md#User Story 4}}
+
+## 4. Functional Requirements
+{{functional_requirements}}
+
+## 5. Availability & Eligibility
+{{edge_cases}}
+
+## Notes
+{{section:spec.md#Key Entities}}
+```
+
+**Display mode in push plan:**
+
+```
+Files to push (mode: legacy):
+
+  spec.md        → "Business Requirements"  (CHANGED, template: business-requirements.md)
+  plan.md        → "Technical Plan"         (unchanged, skip)
+  tasks.md       → "Tasks by Team"          (CHANGED, template: tasks-by-team.md)
+  data-model.md  → "Database Schema"        (CHANGED, no template → speckit mode)
+
+Proceed? (y/n)
+```
+
+### 5. Convert Markdown to Confluence Storage Format
+
+For each file to push, convert markdown (either raw from speckit mode, or template output from legacy mode) to Confluence XHTML storage format.
 
 **Conversion rules:**
 
@@ -211,6 +292,7 @@ Parameters:
 {
   "last_sync": "2026-03-11T15:00:00Z",
   "direction": "push",
+  "push_mode": "legacy",
   "space": "ENG",
   "spec": "001-my-feature",
   "pages": [
@@ -221,7 +303,9 @@ Parameters:
       "url": "https://confluence.your-company.com/pages/viewpage.action?pageId=12345678",
       "version": 43,
       "checksum": "sha256:def456...",
-      "last_pushed": "2026-03-11T15:00:00Z"
+      "last_pushed": "2026-03-11T15:00:00Z",
+      "mode": "legacy",
+      "template": "business-requirements.md"
     }
   ]
 }
@@ -239,6 +323,7 @@ For any newly created pages, write back the `confluence_id` into the config file
 
   Space: ENG
   Spec:  001-my-feature
+  Mode:  legacy (template-based)
 
   Pages pushed: 3
 
