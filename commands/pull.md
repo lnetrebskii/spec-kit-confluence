@@ -156,11 +156,11 @@ Present the mapping to the user for confirmation:
 ```
 Pulled 5 pages from Confluence:
 
-  1. "Бизнес-требования LB"     → spec.md (auto-detected: requirements)
-  2. "Архитектура Engagement"    → plan.md (auto-detected: architecture)
-  3. "Задачи для бэкенда"       → tasks.md (auto-detected: tasks)
-  4. "Схема БД Engagement"      → data-model.md (auto-detected: schema)
-  5. "Переписка с Flourish"     → _source/flourish-correspondence.md
+  1. "Business Requirements"     → spec.md (auto-detected: requirements)
+  2. "Architecture Overview"     → plan.md (auto-detected: architecture)
+  3. "Backend Tasks"             → tasks.md (auto-detected: tasks)
+  4. "Database Schema"           → data-model.md (auto-detected: schema)
+  5. "Vendor Correspondence"     → _source/vendor-correspondence.md
 
 Accept mapping? (y/n/edit)
 ```
@@ -179,7 +179,7 @@ Write converted markdown to the appropriate locations in the spec directory.
 ```markdown
 ---
 confluence_id: "12345678"
-confluence_title: "Бизнес-требования LB"
+confluence_title: "Business Requirements"
 confluence_space: "ENG"
 confluence_version: 42
 pulled_at: "2026-03-11T14:00:00Z"
@@ -203,12 +203,12 @@ Save a mapping file at `specs/<spec-name>/confluence-mapping.json`:
 {
   "pulled_at": "2026-03-11T14:00:00Z",
   "space": "ENG",
-  "spec": "001-limit-booster",
+  "spec": "001-my-feature",
   "pages": [
     {
       "source": "spec.md",
       "confluence_id": "12345678",
-      "title": "Бизнес-требования LB",
+      "title": "Business Requirements",
       "url": "https://confluence.your-company.com/pages/viewpage.action?pageId=12345678",
       "version": 42,
       "checksum": "sha256:abc123...",
@@ -226,16 +226,16 @@ Save a mapping file at `specs/<spec-name>/confluence-mapping.json`:
 =====================================================
 
   Space: ENG
-  Spec:  001-limit-booster
+  Spec:  001-my-feature
 
   Pages pulled: 5
-    spec.md        ← "Бизнес-требования LB" (v42)
-    plan.md        ← "Архитектура Engagement" (v18)
-    tasks.md       ← "Задачи для бэкенда" (v31)
-    data-model.md  ← "Схема БД Engagement" (v7)
-    _source/flourish.md ← "Переписка с Flourish" (v3)
+    spec.md        ← "Business Requirements" (v42)
+    plan.md        ← "Architecture Overview" (v18)
+    tasks.md       ← "Backend Tasks" (v31)
+    data-model.md  ← "Database Schema" (v7)
+    _source/vendor.md ← "Vendor Correspondence" (v3)
 
-  Mapping saved: specs/001-limit-booster/confluence-mapping.json
+  Mapping saved: specs/001-my-feature/confluence-mapping.json
   Config updated: confluence_id fields populated
 
   Next steps:

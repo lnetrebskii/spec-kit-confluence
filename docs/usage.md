@@ -38,17 +38,17 @@ mcp_server: "atlassian"
 
 space:
   key: "ENG"
-  root_page: "Limit Booster"
+  root_page: "My Feature"
 
 pages:
   spec:
-    title_template: "{feature_name} - Бизнес-требования"
+    title_template: "{feature_name} - Business Requirements"
     enabled: true
   plan:
-    title_template: "{feature_name} - Технический план"
+    title_template: "{feature_name} - Technical Plan"
     enabled: true
   tasks:
-    title_template: "{feature_name} - Задачи"
+    title_template: "{feature_name} - Tasks"
     enabled: true
 ```
 
@@ -98,7 +98,7 @@ freeze:
 Pull existing content from Confluence into a new spec:
 
 ```
-/speckit.confluence.pull --search "Limit Booster"
+/speckit.confluence.pull --search "My Feature"
 ```
 
 This will:

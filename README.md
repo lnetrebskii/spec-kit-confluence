@@ -75,7 +75,7 @@ mcp_server: "atlassian"       # MCP server providing Confluence tools
 
 space:
   key: "ENG"                   # Confluence space key
-  root_page: "Limit Booster"  # Parent page for all spec pages
+  root_page: "My Feature"  # Parent page for all spec pages
 
 pages:
   spec:

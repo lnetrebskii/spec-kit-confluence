@@ -41,8 +41,8 @@ pages:
 # Use this for project-specific documents (checklists, vendor docs, etc.)
 extra_pages: []
   # Example:
-  # - source: "contracts/engagement-api.md"
-  #   title: "Engagement API Contracts"
+  # - source: "contracts/service-api.md"
+  #   title: "Service API Contracts"
   #   confluence_id: ""
   # - source: "checklists/feature-flags.md"
   #   title: "Feature Flags"

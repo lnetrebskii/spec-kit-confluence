@@ -61,13 +61,13 @@ Gather all pages with `confluence_id` from:
 If `--status` is specified, for each page fetch current state and display:
 
 ```
-Freeze Status (001-limit-booster)
+Freeze Status (001-my-feature)
 
   Page                                    Confluence ID   Frozen   Label
-  "Limit Booster - Specification"         12345678        YES      managed-by-speckit
-  "Limit Booster - Technical Plan"        12345679        YES      managed-by-speckit
-  "Limit Booster - Tasks"                 12345680        NO       (missing)
-  "Limit Booster - Data Model"            12345681        NO       (missing)
+  "My Feature - Specification"         12345678        YES      managed-by-speckit
+  "My Feature - Technical Plan"        12345679        YES      managed-by-speckit
+  "My Feature - Tasks"                 12345680        NO       (missing)
+  "My Feature - Data Model"            12345681        NO       (missing)
 
 Frozen: 2/4
 ```
@@ -144,11 +144,11 @@ If `--unfreeze` is specified, reverse the process:
 Display:
 
 ```
-Unfreezing pages for 001-limit-booster...
+Unfreezing pages for 001-my-feature...
 
-  UNFROZEN  "Limit Booster - Specification"    (restrictions removed, label removed)
-  UNFROZEN  "Limit Booster - Technical Plan"   (restrictions removed, label removed)
-  UNFROZEN  "Limit Booster - Tasks"            (was not frozen, skipped)
+  UNFROZEN  "My Feature - Specification"    (restrictions removed, label removed)
+  UNFROZEN  "My Feature - Technical Plan"   (restrictions removed, label removed)
+  UNFROZEN  "My Feature - Tasks"            (was not frozen, skipped)
 
 Pages unfrozen: 2 | Skipped: 1
 ```
@@ -170,14 +170,14 @@ freeze:
   Confluence Pages Frozen
 =====================================================
 
-  Spec: 001-limit-booster
+  Spec: 001-my-feature
 
   Frozen pages: 4
 
-    FROZEN  "Limit Booster - Specification"     (12345678)
-    FROZEN  "Limit Booster - Technical Plan"     (12345679)
-    FROZEN  "Limit Booster - Tasks"              (12345680)
-    FROZEN  "Limit Booster - Data Model"         (12345681)
+    FROZEN  "My Feature - Specification"     (12345678)
+    FROZEN  "My Feature - Technical Plan"     (12345679)
+    FROZEN  "My Feature - Tasks"              (12345680)
+    FROZEN  "My Feature - Data Model"         (12345681)
 
   Restrictions:
     Edit allowed for:

@@ -71,7 +71,7 @@ For each artifact, compare normalized local vs normalized Confluence content.
 **If `--summary` mode:**
 
 ```
-Confluence Diff Summary (001-limit-booster)
+Confluence Diff Summary (001-my-feature)
 
   spec.md        CHANGED   (local: 142 lines, confluence: 138 lines, +12 -8)
   plan.md        IN SYNC
@@ -86,7 +86,7 @@ Changed: 2 | In sync: 1 | Local only: 1
 For each changed file, display a unified diff:
 
 ```
-=== spec.md vs Confluence "Limit Booster - Specification" ===
+=== spec.md vs Confluence "My Feature - Specification" ===
 
 --- Confluence (v43, updated 2026-03-10)
 +++ Local (spec.md, modified 2026-03-11)
@@ -94,17 +94,17 @@ For each changed file, display a unified diff:
 @@ -15,7 +15,9 @@
  ### User Story 1 - Mode Switching (Priority: P1)
 
--Client can switch between Classic and Limit Booster modes.
-+Client can switch between Classic and Limit Booster modes
-+via the mobile app loyalty screen (Bonos tab).
+-Client can switch between Standard and Premium tiers.
++Client can switch between Standard and Premium tiers
++via the application settings page.
 +Switching takes effect immediately after client confirmation.
 
  **Acceptance Scenarios**:
 @@ -42,6 +44,12 @@
 +### Edge Cases
 +
-+- What happens when client switches mode during active payout period?
-+- How does system handle switch if there is pending cashback calculation?
++- What happens when client switches tier during active payout period?
++- How does system handle switch if there is pending payment processing?
 ```
 
 ### 7. Detect Confluence-Side Changes
@@ -131,7 +131,7 @@ Flag this prominently:
   Confluence Diff Complete
 =====================================================
 
-  Spec: 001-limit-booster
+  Spec: 001-my-feature
 
   Results:
     CHANGED     spec.md        (+12 -8 lines)

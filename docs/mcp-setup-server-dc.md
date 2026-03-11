@@ -108,7 +108,7 @@ your-project/
 │   │       └── confluence-config.yml  ← page mappings
 │   └── ...
 └── specs/
-    └── 001-limit-booster/
+    └── 001-my-feature/
         └── ...
 ```
 

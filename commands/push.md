@@ -70,10 +70,10 @@ Display plan before proceeding:
 ```
 Files to push:
 
-  spec.md        → "Limit Booster - Specification" (CHANGED)
-  plan.md        → "Limit Booster - Technical Plan" (unchanged, skip)
-  tasks.md       → "Limit Booster - Tasks" (CHANGED)
-  data-model.md  → "Limit Booster - Data Model" (NEW - no confluence_id)
+  spec.md        → "My Feature - Specification" (CHANGED)
+  plan.md        → "My Feature - Technical Plan" (unchanged, skip)
+  tasks.md       → "My Feature - Tasks" (CHANGED)
+  data-model.md  → "My Feature - Data Model" (NEW - no confluence_id)
 
 Proceed? (y/n)
 ```
@@ -212,12 +212,12 @@ Parameters:
   "last_sync": "2026-03-11T15:00:00Z",
   "direction": "push",
   "space": "ENG",
-  "spec": "001-limit-booster",
+  "spec": "001-my-feature",
   "pages": [
     {
       "source": "spec.md",
       "confluence_id": "12345678",
-      "title": "Limit Booster - Specification",
+      "title": "My Feature - Specification",
       "url": "https://confluence.your-company.com/pages/viewpage.action?pageId=12345678",
       "version": 43,
       "checksum": "sha256:def456...",
@@ -238,26 +238,26 @@ For any newly created pages, write back the `confluence_id` into the config file
 =====================================================
 
   Space: ENG
-  Spec:  001-limit-booster
+  Spec:  001-my-feature
 
   Pages pushed: 3
 
-    UPDATED  spec.md → "Limit Booster - Specification"
+    UPDATED  spec.md → "My Feature - Specification"
              https://confluence.your-company.com/pages/viewpage.action?pageId=12345678
              (v42 → v43)
 
-    UPDATED  tasks.md → "Limit Booster - Tasks"
+    UPDATED  tasks.md → "My Feature - Tasks"
              https://confluence.your-company.com/pages/viewpage.action?pageId=12345679
              (v31 → v32)
 
-    CREATED  data-model.md → "Limit Booster - Data Model"
+    CREATED  data-model.md → "My Feature - Data Model"
              https://confluence.your-company.com/pages/viewpage.action?pageId=12345680
              (new page)
 
   Skipped: 1 (unchanged)
     plan.md — no changes since last push
 
-  Mapping saved: specs/001-limit-booster/confluence-mapping.json
+  Mapping saved: specs/001-my-feature/confluence-mapping.json
 
   Next steps:
     - Verify pages in Confluence
@@ -277,10 +277,10 @@ If `--dry-run` is specified, perform all steps except actual API calls. Instead,
 
 The `title_template` in config supports these variables:
 - `{feature_name}` — extracted from spec.md H1 heading or spec directory name
-- `{spec_name}` — the spec directory name (e.g., "001-limit-booster")
+- `{spec_name}` — the spec directory name (e.g., "001-my-feature")
 - `{date}` — current date in YYYY-MM-DD format
 
-Example: `"{feature_name} - Specification"` → `"Limit Booster - Specification"`
+Example: `"{feature_name} - Specification"` → `"My Feature - Specification"`
 
 ## Error Handling
 
