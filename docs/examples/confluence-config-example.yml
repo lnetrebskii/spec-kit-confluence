@@ -1,0 +1,65 @@
+# Example: Multi-service feature with existing Confluence pages
+# Demonstrates mapping spec-kit artifacts to an existing Confluence page tree
+
+mcp_server: "atlassian"
+
+space:
+  key: "ENG"
+  root_page: "My Feature"
+
+pages:
+  spec:
+    title_template: "{feature_name} - Business Requirements"
+    confluence_id: ""          # Populated after first push/pull
+    enabled: true
+  plan:
+    title_template: "{feature_name} - Technical Plan"
+    confluence_id: ""
+    enabled: true
+  tasks:
+    title_template: "{feature_name} - Tasks"
+    confluence_id: ""
+    enabled: true
+  data-model:
+    title_template: "{feature_name} - Data Model"
+    confluence_id: ""
+    enabled: true
+  research:
+    title_template: "{feature_name} - Research"
+    confluence_id: ""
+    enabled: true
+
+extra_pages:
+  - source: "contracts/api-spec.md"
+    title: "API Contracts"
+    confluence_id: ""
+  - source: "checklists/feature-flags.md"
+    title: "Feature Flags"
+    confluence_id: ""
+  - source: "checklists/monitoring.md"
+    title: "Monitoring & Alerts"
+    confluence_id: ""
+  - source: "vendor/integration-guide.md"
+    title: "Vendor Integration Guide"
+    confluence_id: ""
+
+conversion:
+  language: "en"
+  preserve_tables: true
+  strip_html_comments: true
+  max_heading_depth: 4
+  add_source_footer: true
+  footer_text: "This page is managed by spec-kit. Do not edit directly."
+
+pull:
+  output_dir: "_source"
+  overwrite: false
+  include_attachments: false
+  include_children: true
+
+freeze:
+  enabled: true
+  allowed_users: ["svc-speckit"]
+  allowed_groups: ["engineering"]
+  label: "managed-by-speckit"
+  lock_message: "This page is managed by spec-kit. Make changes in the spec repository."
