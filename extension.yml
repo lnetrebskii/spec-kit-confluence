@@ -1,0 +1,76 @@
+schema_version: "1.0"
+
+extension:
+  id: "confluence"
+  name: "Confluence Integration"
+  version: "1.0.0"
+  description: "Pull specs from Confluence, push spec-kit artifacts back, freeze pages for managed editing"
+  author: "Leonid"
+  repository: "https://github.com/novacard/spec-kit-confluence"
+  license: "MIT"
+  homepage: "https://github.com/novacard/spec-kit-confluence"
+
+requires:
+  speckit_version: ">=0.2.0"
+  # Requires an MCP server providing Confluence/Atlassian tools
+  # The server name is configurable via mcp_server in confluence-config.yml
+  # Common names: "atlassian", "confluence"
+
+provides:
+  commands:
+    - name: "speckit.confluence.pull"
+      file: "commands/pull.md"
+      description: "Pull pages from Confluence and convert to spec-kit markdown"
+      aliases: ["speckit.conf.pull"]
+
+    - name: "speckit.confluence.push"
+      file: "commands/push.md"
+      description: "Publish spec-kit artifacts to Confluence pages"
+      aliases: ["speckit.conf.push"]
+
+    - name: "speckit.confluence.diff"
+      file: "commands/diff.md"
+      description: "Show differences between local spec-kit files and Confluence pages"
+      aliases: ["speckit.conf.diff"]
+
+    - name: "speckit.confluence.freeze"
+      file: "commands/freeze.md"
+      description: "Set read-only restrictions on managed Confluence pages"
+      aliases: ["speckit.conf.freeze"]
+
+  config:
+    - name: "confluence-config.yml"
+      template: "confluence-config.template.yml"
+      description: "Confluence integration configuration"
+      required: true
+
+hooks:
+  after_specify:
+    command: "speckit.confluence.push"
+    optional: true
+    prompt: "Push updated spec to Confluence?"
+    description: "Automatically publish spec to Confluence after specification update"
+  after_tasks:
+    command: "speckit.confluence.push"
+    optional: true
+    prompt: "Push updated tasks to Confluence?"
+    description: "Automatically publish tasks to Confluence after task generation"
+
+tags:
+  - "confluence"
+  - "atlassian"
+  - "documentation"
+  - "wiki"
+  - "sync"
+
+defaults:
+  mcp_server: "atlassian"
+  space:
+    key: ""
+    root_page: ""
+  conversion:
+    language: "ru"
+    preserve_tables: true
+  freeze:
+    enabled: false
+    label: "managed-by-speckit"

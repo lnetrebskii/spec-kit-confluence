@@ -1,0 +1,80 @@
+# Confluence Integration Configuration
+# Copy this to confluence-config.yml and customize for your project
+
+# MCP Server Configuration
+# Name of the MCP server providing Confluence tools
+# Common names: "atlassian", "confluence", "confluence-mcp-server"
+mcp_server: "atlassian"
+
+# Confluence Space Configuration
+space:
+  key: ""              # Confluence space key (e.g., "MEXC", "ENG", "PRODUCT")
+  root_page: ""        # Parent page title under which all spec pages will be created
+                       # Leave empty to create pages at space root level
+
+# Page Mapping: spec-kit files -> Confluence pages
+# Each entry maps a spec-kit artifact to a Confluence page
+# confluence_id is populated automatically after first push or pull
+pages:
+  spec:
+    title_template: "{feature_name} - Specification"
+    confluence_id: ""
+    enabled: true
+  plan:
+    title_template: "{feature_name} - Technical Plan"
+    confluence_id: ""
+    enabled: true
+  tasks:
+    title_template: "{feature_name} - Tasks"
+    confluence_id: ""
+    enabled: true
+  data-model:
+    title_template: "{feature_name} - Data Model"
+    confluence_id: ""
+    enabled: false       # Enable if your spec includes data-model.md
+  research:
+    title_template: "{feature_name} - Research"
+    confluence_id: ""
+    enabled: false       # Enable if your spec includes research.md
+
+# Extra pages beyond standard spec-kit artifacts
+# Use this for project-specific documents (checklists, vendor docs, etc.)
+extra_pages: []
+  # Example:
+  # - source: "contracts/engagement-api.md"
+  #   title: "Engagement API Contracts"
+  #   confluence_id: ""
+  # - source: "checklists/feature-flags.md"
+  #   title: "Feature Flags"
+  #   confluence_id: ""
+
+# Conversion Settings
+conversion:
+  language: "ru"              # Primary language for auto-generated headings
+  preserve_tables: true       # Keep markdown tables as Confluence tables
+  strip_html_comments: true   # Remove <!-- comments --> before publishing
+  max_heading_depth: 4        # Flatten headings deeper than this level
+  add_source_footer: true     # Add "Managed by spec-kit" footer to pages
+  footer_text: "This page is managed by spec-kit. Do not edit directly."
+
+# Pull Settings (for /speckit.confluence.pull)
+pull:
+  # How to handle content when pulling from Confluence
+  output_dir: "_source"       # Directory for raw pulled content (relative to spec dir)
+  overwrite: false            # Overwrite existing files on pull
+  include_attachments: false  # Download page attachments
+  include_children: true      # Pull child pages recursively
+
+# Freeze Settings (for /speckit.confluence.freeze)
+freeze:
+  enabled: false              # Set to true to enable page restrictions
+  allowed_users: []           # Users who can still edit (e.g., ["svc-speckit", "admin"])
+  allowed_groups: []          # Groups who can still edit (e.g., ["spec-kit-editors"])
+  label: "managed-by-speckit" # Label added to all managed pages
+  lock_message: "This page is managed by spec-kit. Changes should be made in the spec repository."
+
+# Environment Variable Overrides:
+# - SPECKIT_CONFLUENCE_MCP_SERVER
+# - SPECKIT_CONFLUENCE_SPACE_KEY
+# - SPECKIT_CONFLUENCE_ROOT_PAGE
+# - SPECKIT_CONFLUENCE_LANGUAGE

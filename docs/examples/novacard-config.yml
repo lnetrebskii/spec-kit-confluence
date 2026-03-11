@@ -1,0 +1,65 @@
+# Example: NovaCard Limit Booster project
+# Demonstrates configuration for a Russian-language project with multiple artifacts
+
+mcp_server: "atlassian"
+
+space:
+  key: "MEXC"
+  root_page: "Limit Booster"
+
+pages:
+  spec:
+    title_template: "{feature_name} - Бизнес-требования"
+    confluence_id: ""
+    enabled: true
+  plan:
+    title_template: "{feature_name} - Технический план"
+    confluence_id: ""
+    enabled: true
+  tasks:
+    title_template: "{feature_name} - Задачи"
+    confluence_id: ""
+    enabled: true
+  data-model:
+    title_template: "{feature_name} - Модель данных"
+    confluence_id: ""
+    enabled: true
+  research:
+    title_template: "{feature_name} - Интеграция с Flourish"
+    confluence_id: ""
+    enabled: true
+
+extra_pages:
+  - source: "contracts/engagement-api.md"
+    title: "Limit Booster - API Контракты Engagement"
+    confluence_id: ""
+  - source: "contracts/events.md"
+    title: "Limit Booster - События RabbitMQ"
+    confluence_id: ""
+  - source: "checklists/feature-flags.md"
+    title: "Limit Booster - Фича-флаги"
+    confluence_id: ""
+  - source: "checklists/monitoring.md"
+    title: "Limit Booster - Мониторинг"
+    confluence_id: ""
+
+conversion:
+  language: "ru"
+  preserve_tables: true
+  strip_html_comments: true
+  max_heading_depth: 4
+  add_source_footer: true
+  footer_text: "Эта страница управляется через spec-kit. Не редактируйте напрямую."
+
+pull:
+  output_dir: "_source"
+  overwrite: false
+  include_attachments: false
+  include_children: true
+
+freeze:
+  enabled: true
+  allowed_users: ["svc-speckit"]
+  allowed_groups: ["engagement-team", "product-analysts"]
+  label: "managed-by-speckit"
+  lock_message: "Эта страница управляется через spec-kit. Изменения вносите в репозиторий спецификаций."
