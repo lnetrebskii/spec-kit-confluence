@@ -6,9 +6,9 @@ extension:
   version: "1.0.0"
   description: "Pull specs from Confluence, push spec-kit artifacts back, freeze pages for managed editing"
   author: ""
-  repository: "https://github.com/your-org/spec-kit-confluence"
+  repository: "https://github.com/lnetrebskii/spec-kit-confluence"
   license: "MIT"
-  homepage: "https://github.com/your-org/spec-kit-confluence"
+  homepage: "https://github.com/lnetrebskii/spec-kit-confluence"
 
 requires:
   speckit_version: ">=0.2.0"

@@ -6,13 +6,13 @@
 
 ```bash
 cd your-speckit-project/
-specify extension add confluence --from https://github.com/your-org/spec-kit-confluence/archive/refs/tags/v1.0.0.zip
+specify extension add confluence --from https://github.com/lnetrebskii/spec-kit-confluence/archive/refs/tags/v1.0.0.zip
 ```
 
 ### From Local Directory (Development)
 
 ```bash
-git clone https://github.com/your-org/spec-kit-confluence.git
+git clone https://github.com/lnetrebskii/spec-kit-confluence.git
 cd your-speckit-project/
 specify extension add confluence --dev ../spec-kit-confluence
 ```
